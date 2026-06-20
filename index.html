@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logo Directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #07090F;
+      --surface:   #0E1320;
+      --card:      #131929;
+      --border:    #1E2A45;
+      --accent:    #4F8EFF;
+      --accent2:   #A78BFA;
+      --glow:      rgba(79,142,255,0.18);
+      --text:      #E8EEFF;
+      --muted:     #5A6A8A;
+      --tag-bg:    #192038;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.5;
+    }
+
+    /* ── GRID BACKGROUND ── */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.25;
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: relative; z-index: 10;
+      padding: 64px 32px 40px;
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .eyebrow::before {
+      content: '';
+      display: inline-block; width: 28px; height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, #4F8EFF 0%, #A78BFA 60%, #F472B6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      font-weight: 400;
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    /* ── CONTROLS ── */
+    .controls {
+      position: relative; z-index: 10;
+      max-width: 1200px; margin: 0 auto 40px;
+      padding: 0 32px;
+      display: flex; gap: 16px; flex-wrap: wrap; align-items: center;
+    }
+
+    .search-wrap {
+      flex: 1; min-width: 240px;
+      position: relative;
+    }
+
+    .search-wrap svg {
+      position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); pointer-events: none;
+    }
+
+    #search {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      padding: 13px 16px 13px 44px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    #search::placeholder { color: var(--muted); }
+    #search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--glow);
+    }
+
+    .filter-group {
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--muted);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      position: relative; z-index: 10;
+      max-width: 1200px; margin: 0 auto 28px;
+      padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+    }
+
+    .count {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .count strong { color: var(--accent); }
+
+    /* ── GRID ── */
+    #grid {
+      position: relative; z-index: 10;
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 32px 80px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 20px 22px;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(.22,1,.36,1),
+                  border-color 0.22s,
+                  box-shadow 0.22s;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 0%, var(--glow), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(79,142,255,0.5);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(79,142,255,0.15);
+    }
+    .card:hover::before { opacity: 1; }
+
+    .logo-box {
+      width: 90px; height: 90px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      transition: border-color 0.22s;
+    }
+    .card:hover .logo-box { border-color: rgba(79,142,255,0.4); }
+
+    .logo-box img {
+      width: 70%; height: 70%;
+      object-fit: contain;
+    }
+
+    /* placeholder icon when no image */
+    .logo-box .placeholder {
+      font-size: 2rem;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .card-info { width: 100%; text-align: center; }
+
+    .card-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .card-desc {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .tags {
+      display: flex; gap: 5px; flex-wrap: wrap; justify-content: center;
+    }
+    .tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 2px 8px;
+      font-family: 'Space Mono', monospace;
+      letter-spacing: 0.02em;
+      text-transform: lowercase;
+    }
+
+    /* download pill */
+    .dl {
+      margin-top: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-family: 'Space Mono', monospace;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .card:hover .dl { opacity: 1; transform: translateY(0); }
+
+    /* ── EMPTY STATE ── */
+    #empty {
+      display: none;
+      position: relative; z-index: 10;
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+    }
+    #empty .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+    #empty p { font-size: 0.9rem; }
+
+    /* ── MODAL ── */
+    .modal-backdrop {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      align-items: center; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 500px; width: 90%;
+      position: relative;
+      animation: popIn 0.25s cubic-bezier(.22,1,.36,1);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to   { transform: scale(1);    opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      background: var(--border);
+      border: none; border-radius: 8px;
+      color: var(--muted); cursor: pointer;
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      transition: background 0.15s;
+    }
+    .modal-close:hover { background: var(--card); color: var(--text); }
+
+    .modal-logo {
+      width: 120px; height: 120px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      margin: 0 auto 24px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .modal-logo img { width: 75%; height: 75%; object-fit: contain; }
+    .modal-logo .placeholder { font-size: 3rem; }
+
+    .modal h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; text-align: center; }
+    .modal-sub { text-align: center; color: var(--muted); font-size: 0.88rem; margin-bottom: 20px; }
+
+    .modal-meta {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .meta-item label {
+      display: block;
+      font-size: 0.68rem;
+      font-family: 'Space Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .meta-item span { font-size: 0.88rem; font-weight: 500; }
+
+    .modal-actions { display: flex; gap: 10px; }
+
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.18s;
+      text-align: center;
+      text-decoration: none;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #6aa0ff; }
+    .btn-secondary {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative; z-index: 10;
+      border-top: 1px solid var(--border);
+      padding: 24px 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-family: 'Space Mono', monospace;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── UPLOAD AREA ── */
+    .add-card {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 28px 20px 22px;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      color: var(--muted);
+      font-size: 0.85rem;
+      min-height: 190px;
+      text-align: center;
+    }
+    .add-card:hover {
+      border-color: var(--accent);
+      background: rgba(79,142,255,0.04);
+      color: var(--text);
+    }
+    .add-card svg { opacity: 0.5; transition: opacity 0.2s; }
+    .add-card:hover svg { opacity: 1; }
+
+    @media (max-width: 600px) {
+      header { padding: 48px 20px 32px; }
+      .controls { padding: 0 20px; }
+      .stats-bar { padding: 0 20px; }
+      #grid { padding: 0 20px 60px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="eyebrow">Brand Assets</div>
+    <h1>Logo <span>Directory</span></h1>
+    <p class="subtitle">A single source of truth for all official logos, marks, and brand assets.</p>
+  </header>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input id="search" type="text" placeholder="Search logos…" autocomplete="off" spellcheck="false" />
+    </div>
+    <div class="filter-group" id="filters"></div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="count"><strong id="countNum">0</strong> assets</div>
+  </div>
+
+  <div id="grid">
+    <div id="empty">
+      <div class="empty-icon">🔍</div>
+      <p>No logos match your search.</p>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <div class="modal-logo" id="modalLogo"></div>
+      <h2 id="modalName"></h2>
+      <p class="modal-sub" id="modalDesc"></p>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Hosted on <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a> &mdash; update <code>logos</code> in this file to add assets</p>
+  </footer>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+// LOGO DATA — Edit this array to add/remove logos.
+// Each entry:
+//   name     : display name
+//   desc     : short description
+//   category : used for filter buttons
+//   file     : path to the logo file (relative to index.html)
+//   formats  : array of available format strings (display only)
+//   color    : card accent (optional, for the placeholder background)
+//   emoji    : shown when no image file is present (set file: null)
+// ─────────────────────────────────────────────────────────────────────────────
+const LOGOS = [
+  {
+    name: "Primary Logo",
+    desc: "Full colour primary logo for use on light backgrounds.",
+    category: "Primary",
+    file: "logos/primary-logo.svg",
+    formats: ["SVG", "PNG"],
+    color: "#4F8EFF",
+    emoji: "🔵"
+  },
+  {
+    name: "Primary Logo — Dark",
+    desc: "Reversed version for dark or photographic backgrounds.",
+    category: "Primary",
+    file: "logos/primary-logo-dark.svg",
+    formats: ["SVG", "PNG"],
+    color: "#A78BFA",
+    emoji: "🟣"
+  },
+  {
+    name: "Symbol / Mark",
+    desc: "Standalone icon mark. Use when the brand name appears nearby.",
+    category: "Mark",
+    file: "logos/symbol.svg",
+    formats: ["SVG", "PNG", "ICO"],
+    color: "#34D399",
+    emoji: "💠"
+  },
+  {
+    name: "Wordmark",
+    desc: "Text-only lockup. Do not alter letterforms or spacing.",
+    category: "Primary",
+    file: "logos/wordmark.svg",
+    formats: ["SVG", "PDF"],
+    color: "#F472B6",
+    emoji: "🔤"
+  },
+  {
+    name: "Monochrome — Black",
+    desc: "Single-colour black version for print and embroidery.",
+    category: "Mono",
+    file: "logos/mono-black.svg",
+    formats: ["SVG", "EPS"],
+    color: "#E8EEFF",
+    emoji: "⚫"
+  },
+  {
+    name: "Monochrome — White",
+    desc: "White knockout. Pair with a solid brand-colour background.",
+    category: "Mono",
+    file: "logos/mono-white.svg",
+    formats: ["SVG", "EPS"],
+    color: "#5A6A8A",
+    emoji: "⚪"
+  },
+  {
+    name: "Favicon",
+    desc: "16×16 and 32×32 optimised favicon assets.",
+    category: "Digital",
+    file: "logos/favicon.ico",
+    formats: ["ICO", "PNG"],
+    color: "#FBBF24",
+    emoji: "🌐"
+  },
+  {
+    name: "Social Avatar",
+    desc: "Square crop sized for social media profile pictures.",
+    category: "Digital",
+    file: "logos/social-avatar.png",
+    formats: ["PNG"],
+    color: "#60A5FA",
+    emoji: "📲"
+  },
+  {
+    name: "Email Signature",
+    desc: "Optimised raster for use in email client signatures.",
+    category: "Digital",
+    file: "logos/email-sig.png",
+    formats: ["PNG"],
+    color: "#F97316",
+    emoji: "✉️"
+  },
+];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Build category filters
+// ─────────────────────────────────────────────────────────────────────────────
+const categories = ["All", ...new Set(LOGOS.map(l => l.category))];
+const filterWrap = document.getElementById("filters");
+let activeFilter = "All";
+
+categories.forEach(cat => {
+  const btn = document.createElement("button");
+  btn.className = "filter-btn" + (cat === "All" ? " active" : "");
+  btn.textContent = cat;
+  btn.addEventListener("click", () => {
+    activeFilter = cat;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    render();
+  });
+  filterWrap.appendChild(btn);
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Render cards
+// ─────────────────────────────────────────────────────────────────────────────
+const grid      = document.getElementById("grid");
+const empty     = document.getElementById("empty");
+const countNum  = document.getElementById("countNum");
+const searchEl  = document.getElementById("search");
+
+function logoThumb(logo) {
+  if (logo.file) {
+    return `<img src="${logo.file}" alt="${logo.name}" onerror="this.parentNode.innerHTML='<span class=\\"placeholder\\">${logo.emoji}</span>'" loading="lazy" />`;
+  }
+  return `<span class="placeholder">${logo.emoji}</span>`;
+}
+
+function render() {
+  const q = searchEl.value.trim().toLowerCase();
+
+  const filtered = LOGOS.filter(l => {
+    const matchCat = activeFilter === "All" || l.category === activeFilter;
+    const matchQ   = !q || l.name.toLowerCase().includes(q) || l.desc.toLowerCase().includes(q) || l.category.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  // Remove old cards (keep #empty node)
+  [...grid.querySelectorAll(".card, .add-card")].forEach(c => c.remove());
+
+  countNum.textContent = filtered.length;
+
+  if (filtered.length === 0) {
+    empty.style.display = "block";
+  } else {
+    empty.style.display = "none";
+    filtered.forEach((logo, i) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.style.animationDelay = (i * 30) + "ms";
+      card.innerHTML = `
+        <div class="logo-box">${logoThumb(logo)}</div>
+        <div class="card-info">
+          <div class="card-name">${logo.name}</div>
+          <div class="card-desc">${logo.desc}</div>
+          <div class="tags">${logo.formats.map(f => `<span class="tag">${f}</span>`).join("")}</div>
+          <div class="dl">↓ Download</div>
+        </div>
+      `;
+      card.addEventListener("click", () => openModal(logo));
+      grid.insertBefore(card, empty);
+    });
+  }
+
+  // "Add logo" card
+  const add = document.createElement("div");
+  add.className = "add-card";
+  add.title = "Add a new logo by editing the LOGOS array in index.html";
+  add.innerHTML = `
+    <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/>
+    </svg>
+    <span>Add logo</span>
+    <span style="font-size:0.72rem;opacity:.6">Edit LOGOS[ ] in index.html</span>
+  `;
+  grid.insertBefore(add, empty);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Modal
+// ─────────────────────────────────────────────────────────────────────────────
+const modal       = document.getElementById("modal");
+const modalClose  = document.getElementById("modalClose");
+const modalLogo   = document.getElementById("modalLogo");
+const modalName   = document.getElementById("modalName");
+const modalDesc   = document.getElementById("modalDesc");
+const modalMeta   = document.getElementById("modalMeta");
+const modalActions= document.getElementById("modalActions");
+
+function openModal(logo) {
+  modalLogo.innerHTML   = logo.file
+    ? `<img src="${logo.file}" alt="${logo.name}" onerror="this.parentNode.innerHTML='<span class=\\"placeholder\\">${logo.emoji}</span>'" />`
+    : `<span class="placeholder">${logo.emoji}</span>`;
+  modalName.textContent = logo.name;
+  modalDesc.textContent = logo.desc;
+  modalMeta.innerHTML   = `
+    <div class="meta-item"><label>Category</label><span>${logo.category}</span></div>
+    <div class="meta-item"><label>Formats</label><span>${logo.formats.join(", ")}</span></div>
+    <div class="meta-item"><label>File</label><span style="font-family:monospace;font-size:0.78rem;word-break:break-all">${logo.file || "—"}</span></div>
+    <div class="meta-item"><label>Usage</label><span>Brand approved</span></div>
+  `;
+  modalActions.innerHTML = logo.file
+    ? `<a class="btn btn-primary" href="${logo.file}" download>↓ Download</a>
+       <button class="btn btn-secondary" onclick="copyPath('${logo.file}')">Copy path</button>`
+    : `<button class="btn btn-secondary" style="opacity:.5;cursor:default" disabled>No file set</button>`;
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  modal.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function copyPath(p) {
+  navigator.clipboard.writeText(p).then(() => {
+    const btn = modalActions.querySelector(".btn-secondary");
+    if (btn) { btn.textContent = "Copied!"; setTimeout(() => btn.textContent = "Copy path", 1500); }
+  });
+}
+
+modalClose.addEventListener("click", closeModal);
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Search
+// ─────────────────────────────────────────────────────────────────────────────
+searchEl.addEventListener("input", render);
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Init
+// ─────────────────────────────────────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
